@@ -51,6 +51,13 @@ jobs:
             python3 "$f" || echo "$f" >> ../falhas.txt
           done
           echo "Scripts que falharam:"; cat ../falhas.txt
+          # botao Interact: desempacota a interface e pula a aba de debug
+          # imagem simples do botao (a original depende de arquivos do jogo)
+          python3 -c "from PIL import Image,ImageDraw,ImageFont; im=Image.new('RGBA',(512,256)); d=ImageDraw.Draw(im); d.rounded_rectangle([8,186,207,245],radius=30,fill=(25,20,0,230),outline=(255,235,106,255),width=5); d.text((108,215),'Interact',font=ImageFont.load_default(size=34),fill='white',anchor='mm'); im.save('custom_button/interact_bubble.png')"
+          python3 tools/darc.py x work/lay/romfs/Layout/selWin/slct_win.arc work/lay/slct_win
+          sed -i 's/^    main_tab()$/    pass/' tools/build_layout.py
+          python3 tools/build_layout.py
+          test -f mod/romfs/Layout/selWin/slct_win.arc
           python3 tools/build_mod.py --full
       - uses: actions/upload-artifact@v4
         with:
