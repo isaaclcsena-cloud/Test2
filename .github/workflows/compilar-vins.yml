@@ -14,6 +14,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi
+          sudo ln -sf /usr/bin/python3 /usr/bin/python
           pip install capstone numpy pillow
 
       - name: Baixar codigo do mod
@@ -31,11 +32,17 @@ jobs:
           python3 - << 'EOF'
           import glob, os
           root = os.path.abspath("repo").replace("\\", "/")
+          arm_win = "C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/12.2 mpacbti-rel1/bin/"
           for path in glob.glob("repo/tools/*.py") + glob.glob("repo/blob/*"):
               if not os.path.isfile(path): continue
               try:
                   txt = open(path, "r", encoding="utf-8").read()
-                  new_txt = txt.replace("C:/Projects/acnl-outdoor-furniture", root).replace("C:\\Projects\\acnl-outdoor-furniture", root)
+                  new_txt = (txt
+                      .replace("C:/Projects/acnl-outdoor-furniture", root)
+                      .replace("C:\\Projects\\acnl-outdoor-furniture", root)
+                      .replace(arm_win, "")
+                      .replace(arm_win.replace("/", "\\"), "")
+                  )
                   if new_txt != txt:
                       open(path, "w", encoding="utf-8").write(new_txt)
               except Exception:
