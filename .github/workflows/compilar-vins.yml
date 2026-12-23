@@ -21,6 +21,9 @@ jobs:
           cat parte_* > arquivos_jogo.zip
           mkdir -p repo/work/rx repo/work/lay repo/mod/romfs
           unzip -q arquivos_jogo.zip -d repo/work
+          ls anim_* || { echo "ERRO: faltam os arquivos anim_* no repositorio"; exit 1; }
+          cat anim_* > anim.zip
+          unzip -qo anim.zip -d repo/work
           for f in code.bin exheader.bin; do test -f repo/work/$f || { echo "ERRO: falta $f"; exit 1; }; done
           ln -sfn ../romfs repo/work/rx/romfs
           ln -sfn ../romfs repo/work/lay/romfs
@@ -58,6 +61,7 @@ jobs:
           sed -i 's/^    main_tab()$/    pass/' tools/build_layout.py
           python3 tools/build_layout.py
           test -f mod/romfs/Layout/selWin/slct_win.arc
+          for a in kiss hug pet sit cheek; do test -f mod/romfs/Vins/Anim/vins_$a.bcres || { echo "ERRO: faltou a animacao $a"; exit 1; }; done
           python3 tools/build_mod.py --full
       - uses: actions/upload-artifact@v4
         with:
