@@ -12,7 +12,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
-          pip install capstone numpy pillow
+          pip install capstone keystone-engine numpy pillow scipy
       - name: Baixar codigo do mod
         run: git clone https://github.com/VHBC/acnl-vins-additions.git repo
       - name: Preparar arquivos e caminhos
